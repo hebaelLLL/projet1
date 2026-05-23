@@ -1,0 +1,65 @@
+# Créer le package (dans le répertoire de votre choix)
+usethis::create_package("agrimetrics")
+
+# Structure créée automatiquement :
+# agrimetrics/
+# ├── DESCRIPTION       ← Métadonnées du package
+# ├── NAMESPACE         ← Fonctions exportées (généré automatiquement)
+# ├── R/                ← Vos fonctions .R
+# └── .Rbuildignore     ← Fichiers à ignorer lors du build
+
+
+Package: agrimetrics
+Title: Outils d'Analyse pour la Data Science Agricole
+Version: 0.1.0
+Authors@R:
+    person("Prénom", "Nom", email = "vous@email.com", role = c("aut", "cre"))
+Description: Un ensemble de fonctions pour calculer des indices agro-climatiques,
+    analyser les rendements, et traiter des données de capteurs agricoles.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.0
+Depends: R (>= 4.0.0)
+Imports:
+    dplyr,
+    ggplot2
+Suggests:
+    testthat (>= 3.0.0)
+
+
+library(devtools)
+
+# Générer automatiquement le NAMESPACE et les fichiers .Rd
+devtools::document()
+
+# Vérifier la documentation
+?calc_eto
+?calc_ndvi
+?analyser_rendement
+
+# Initialiser testthat
+usethis::use_testthat()
+
+# Créer les fichiers de tests
+usethis::use_test("evapotranspiration")
+usethis::use_test("ndvi")
+
+devtools::test()
+# Ou avec plus de détails :
+testthat::test_dir("tests/testthat/")
+
+# Vérification complète (simule la soumission au CRAN)
+#devtools::check()
+
+# Installer le package localement
+devtools::install()
+
+# Tester l'utilisation après installation
+library(agrimetrics)
+calc_ndvi(nir = 0.75, red = 0.12)
+analyser_rendement(c(3.2, 4.1, 3.8, 4.5, 2.1, 3.9, 4.2, 8.9), "Maïs")
+
+
+remotes::install_github("zinebelgorai/agri-analysis")
+
